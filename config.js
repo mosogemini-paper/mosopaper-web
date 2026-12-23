@@ -7,6 +7,7 @@ window.MOSO_CONFIG = {
   brand: {
     name: "MOSO",
     tagline: "Giấy vệ sinh 100% bột tre nguyên sinh — Cotton Softness",
+    slogan: "MOSO – Mềm êm từng tờ, an tâm từng giờ",
     domain: "mosopaper.com",
     siteUrl: "https://mosopaper.com"
   },

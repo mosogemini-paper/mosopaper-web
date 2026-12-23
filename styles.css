@@ -588,6 +588,17 @@ textarea {
   white-space: nowrap;
 }
 
+.hero-slogan {
+  margin: -6px 0 16px;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.4;
+  color: var(--gold-500, #c58e17);
+  letter-spacing: 0.005em;
+}
+
 .hero-lead {
   margin: 0 0 24px;
   font-size: 16.5px;
@@ -2583,6 +2594,15 @@ textarea.form-control {
   font-weight: 500;
   letter-spacing: 0.22em;
   color: #ffffff;
+}
+
+.footer-slogan {
+  margin: 0 0 12px !important;
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 16.5px !important;
+  color: #e9d6a3 !important;
 }
 
 .footer-brand p {
