@@ -57,9 +57,9 @@ window.MOSO_CONFIG = {
   // Bộ ảnh chuẩn cho Gallery & Lightbox (Prev/Next + alt đồng bộ)
   gallery: [
     {
-      src: "./assets/images/pack-b2b-supply.jpg",
-      alt: "Lốc 6 cuộn và thùng cung ứng B2B giấy vệ sinh MOSO QT-MS120G",
-      caption: "Quy cách cung ứng B2B — Lốc 6 cuộn bọc gọn & thùng carton đồng bộ"
+      src: "./assets/images/pack-b2b-supply.jpg?v=2",
+      alt: "Lốc 6 cuộn túi có quai xách 2×3 và thùng carton kraft MOSO 16 lốc (96 cuộn)",
+      caption: "Quy cách thực tế B2B — Lốc 6 cuộn túi có quai xách & thùng carton 16 lốc"
     },
     {
       src: "./assets/images/hero-moso-studio.jpg",
