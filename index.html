@@ -56,9 +56,100 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+  <script>
+    (function () {
+      try {
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var hasDeepHash = window.location.hash && window.location.hash !== "#top" && window.location.hash !== "#";
+        var forceIntro = /[?&]intro=1(?:&|$)/.test(window.location.search);
+        var seen = sessionStorage.getItem("moso_intro_seen") === "1";
+        if (!reduced && (forceIntro || (!seen && !hasDeepHash))) {
+          document.documentElement.classList.add("intro-active");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <noscript><style>#mosoIntro{display:none!important;}</style></noscript>
 </head>
 <body>
+  <!-- Cinematic Botanical Intro Curtain (plays once per session, bypasses deep links) -->
+  <div class="intro-curtain" id="mosoIntro" role="dialog" aria-modal="true" aria-label="Chào mừng đến với MOSO" aria-hidden="true">
+    <div class="intro-backdrop" aria-hidden="true">
+      <div class="intro-aura"></div>
+      <svg class="intro-bamboo intro-bamboo-left" viewBox="0 0 260 440" fill="none">
+        <path d="M44 440 C48 330 56 230 70 110 C75 68 80 34 86 0" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+        <line x1="40" y1="322" x2="62" y2="320" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <line x1="51" y1="205" x2="73" y2="203" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <line x1="65" y1="98" x2="86" y2="96" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M58 205 C106 184 152 192 186 226 C140 232 94 224 58 205 Z" fill="currentColor" />
+        <path d="M62 204 C96 154 138 134 178 138 C144 170 104 192 62 204 Z" fill="currentColor" />
+        <path d="M74 98 C122 82 164 90 198 118 C154 126 112 118 74 98 Z" fill="currentColor" />
+        <path d="M76 96 C106 54 142 36 176 38 C146 68 112 88 76 96 Z" fill="currentColor" />
+        <path d="M48 320 C90 298 132 304 162 332 C122 338 82 332 48 320 Z" fill="currentColor" />
+      </svg>
+      <svg class="intro-bamboo intro-bamboo-right" viewBox="0 0 260 440" fill="none">
+        <path d="M216 440 C212 330 204 230 190 110 C185 68 180 34 174 0" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+        <line x1="198" y1="320" x2="220" y2="322" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <line x1="187" y1="203" x2="209" y2="205" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <line x1="174" y1="96" x2="195" y2="98" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M202 205 C154 184 108 192 74 226 C120 232 166 224 202 205 Z" fill="currentColor" />
+        <path d="M198 204 C164 154 122 134 82 138 C116 170 156 192 198 204 Z" fill="currentColor" />
+        <path d="M186 98 C138 82 96 90 62 118 C106 126 148 118 186 98 Z" fill="currentColor" />
+        <path d="M184 96 C154 54 118 36 84 38 C114 68 148 88 184 96 Z" fill="currentColor" />
+        <path d="M212 320 C170 298 128 304 98 332 C138 338 178 332 212 320 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <div class="intro-inner">
+      <div class="intro-emblem-wrap">
+        <span class="intro-ring intro-ring-outer" aria-hidden="true"></span>
+        <span class="intro-ring intro-ring-arc" aria-hidden="true"></span>
+        <div class="intro-emblem">
+          <img src="./assets/logo-mark.png" alt="Logo MOSO" width="96" height="96" />
+          <span class="intro-sheen" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="intro-wordmark-clip">
+        <span class="intro-wordmark">MOSO</span>
+      </div>
+
+      <div class="intro-divider" aria-hidden="true">
+        <span class="intro-divider-line"></span>
+        <span class="intro-divider-gem"></span>
+        <span class="intro-divider-line"></span>
+      </div>
+
+      <p class="intro-tagline"><span class="nowrap">100% BỘT TRE NGUYÊN SINH</span> <span class="intro-dot" aria-hidden="true">•</span> <span class="nowrap">COTTON SOFTNESS</span></p>
+
+      <div class="intro-progress" aria-hidden="true">
+        <span class="intro-progress-bar"></span>
+      </div>
+    </div>
+
+    <button type="button" class="intro-skip" id="introSkipBtn">
+      <span>Bỏ qua</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <svg class="intro-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="introGoldRim" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#c58e17" stop-opacity="0" />
+          <stop offset="22%" stop-color="#e2b94e" stop-opacity="0.72" />
+          <stop offset="50%" stop-color="#fff0be" stop-opacity="0.96" />
+          <stop offset="78%" stop-color="#e2b94e" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#c58e17" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M0,0 L1440,0 L1440,20 Q720,120 0,20 Z" fill="#04150f" />
+      <path d="M0,20 Q720,120 1440,20" fill="none" stroke="url(#introGoldRim)" stroke-width="2.6" />
+    </svg>
+  </div>
+
   <!-- Scroll Reading Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -1012,7 +1103,16 @@
 
       <div class="footer-bottom">
         <span>© <span id="currentYear">2026</span> MOSO — Công ty TNHH Quyền Tôn Việt Nam.</span>
-        <span>Mã sản phẩm: <span class="nowrap">QT-MS120G</span> • Hợp quy <span class="nowrap">QCVN 09:2015/BCT</span></span>
+        <div class="footer-bottom-right">
+          <span>Mã sản phẩm: <span class="nowrap">QT-MS120G</span> • Hợp quy <span class="nowrap">QCVN 09:2015/BCT</span></span>
+          <button type="button" class="footer-replay-btn" id="replayIntroBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+            Xem lại Intro
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -1069,7 +1169,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./config.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

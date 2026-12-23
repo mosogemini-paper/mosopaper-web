@@ -857,6 +857,120 @@
     }
   }
 
+  // 11. Cinematic Botanical Intro Curtain (Curved Silk Lift + Synchronized Hero Handoff)
+  function setupIntroCurtain() {
+    var intro = document.getElementById("mosoIntro");
+    var skipBtn = document.getElementById("introSkipBtn");
+    var replayBtn = document.getElementById("replayIntroBtn");
+    if (!intro) return;
+
+    var autoTimer = null;
+    var finishTimer = null;
+    var isPlaying = false;
+    var isExiting = false;
+
+    function markSeen() {
+      try {
+        sessionStorage.setItem("moso_intro_seen", "1");
+      } catch (e) {}
+    }
+
+    function restartCssAnimations(root) {
+      var animated = root.querySelectorAll(
+        ".intro-aura, .intro-bamboo, .intro-ring, .intro-emblem, .intro-sheen, .intro-wordmark, .intro-divider-line, .intro-divider-gem, .intro-tagline, .intro-progress, .intro-progress-bar, .intro-skip"
+      );
+      animated.forEach(function (el) {
+        el.style.animation = "none";
+      });
+      void root.offsetWidth;
+      animated.forEach(function (el) {
+        el.style.animation = "";
+      });
+    }
+
+    function replayHeroStagger() {
+      var heroItems = document.querySelectorAll("[data-hero-stagger]");
+      heroItems.forEach(function (el) {
+        el.style.animation = "none";
+      });
+      void document.body.offsetWidth;
+      heroItems.forEach(function (el) {
+        el.style.animation = "";
+      });
+    }
+
+    function dismissIntro() {
+      if (!isPlaying || isExiting) return;
+      isExiting = true;
+      clearTimeout(autoTimer);
+      markSeen();
+
+      // Release scroll lock & fire Hero staggered rise RIGHT behind the lifting curved silk curtain
+      document.documentElement.classList.remove("intro-active");
+      document.body.classList.remove("hero-replay-hold");
+      replayHeroStagger();
+
+      intro.classList.add("is-exiting");
+
+      clearTimeout(finishTimer);
+      finishTimer = setTimeout(function () {
+        intro.classList.remove("is-visible", "is-exiting");
+        intro.setAttribute("aria-hidden", "true");
+        isPlaying = false;
+        isExiting = false;
+      }, 880);
+    }
+
+    function playIntro(isReplay) {
+      if (prefersReducedMotion()) {
+        document.documentElement.classList.remove("intro-active");
+        return;
+      }
+
+      clearTimeout(autoTimer);
+      clearTimeout(finishTimer);
+      isPlaying = true;
+      isExiting = false;
+
+      if (isReplay) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        document.body.classList.add("hero-replay-hold");
+      }
+
+      document.documentElement.classList.add("intro-active");
+      intro.classList.remove("is-exiting");
+      intro.classList.add("is-visible");
+      intro.setAttribute("aria-hidden", "false");
+
+      if (isReplay) {
+        restartCssAnimations(intro);
+      }
+
+      autoTimer = setTimeout(dismissIntro, 1820);
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", dismissIntro);
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isPlaying && !isExiting) {
+        dismissIntro();
+      }
+    });
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        playIntro(true);
+      });
+    }
+
+    // Launch immediately if head guard activated intro-active
+    if (document.documentElement.classList.contains("intro-active")) {
+      playIntro(false);
+    }
+  }
+
   bindConfig();
   setupNavigation();
   setupGalleryAndLightbox();
@@ -867,4 +981,5 @@
   setupReveal();
   setupScrollProgressAndSpy();
   setupSmoothPageTransitions();
+  setupIntroCurtain();
 })();
