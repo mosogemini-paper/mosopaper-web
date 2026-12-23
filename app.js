@@ -75,19 +75,22 @@
     }
   }
 
-  // 2. Sticky header shadow + Mobile menu
+  // 2. Floating Glass Header (dark over hero -> frosted pearl over light chapters) + Mobile menu
   function setupNavigation() {
     var header = document.getElementById("siteHeader");
+    var hero = document.querySelector(".hero");
     var toggle = document.getElementById("mobileToggle");
     var menu = document.getElementById("mobileMenu");
 
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (header) header.classList.toggle("scrolled", window.scrollY > 12);
-      },
-      { passive: true }
-    );
+    function updateHeaderState() {
+      if (!header) return;
+      var threshold = hero ? Math.max(240, hero.offsetHeight - 110) : 520;
+      header.classList.toggle("scrolled", (window.scrollY || 0) > threshold);
+    }
+
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    window.addEventListener("resize", updateHeaderState, { passive: true });
+    updateHeaderState();
 
     if (toggle && menu) {
       toggle.addEventListener("click", function () {
@@ -113,6 +116,7 @@
     var mainImg = document.getElementById("galleryMainImg");
     var mainWrap = document.getElementById("galleryMain");
     var captionEl = document.getElementById("galleryCaptionText");
+    var indexPill = document.getElementById("galleryIndexPill");
     var zoomBtn = document.getElementById("galleryZoomBtn");
 
     var lightbox = document.getElementById("lightbox");
@@ -149,6 +153,12 @@
             captionEl.textContent = item.caption;
           }
         }
+      }
+
+      if (indexPill && items.length) {
+        var cur = idx + 1 < 10 ? "0" + (idx + 1) : String(idx + 1);
+        var tot = items.length < 10 ? "0" + items.length : String(items.length);
+        indexPill.textContent = cur + " / " + tot;
       }
 
       if (thumbsWrap) {
@@ -429,6 +439,14 @@
         qty: value,
         unitLabel: preset.unitLabel
       };
+
+      if (rangeEl) {
+        var rMin = Number(rangeEl.min) || 1;
+        var rMax = Number(rangeEl.max) || 200;
+        var rVal = Math.min(Math.max(Number(rangeEl.value) || rMin, rMin), rMax);
+        var pct = rMax > rMin ? ((rVal - rMin) / (rMax - rMin)) * 100 : 0;
+        rangeEl.style.setProperty("--range-pct", pct.toFixed(1) + "%");
+      }
 
       animateNumbers({ cartons: cartons, rolls: finalRolls, packs: finalPacks, kg: finalKg }, firstCalcRender);
       firstCalcRender = false;
@@ -971,6 +989,35 @@
     }
   }
 
+  // 12. Desktop Luxury Micro-Interactions (Cursor Spotlight + Gentle 3D Hero Arch Tilt)
+  function setupLuxuryAtmosphere() {
+    if (prefersReducedMotion()) return;
+    if (window.matchMedia && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    document.querySelectorAll("[data-spotlight]").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left).toFixed(1) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top).toFixed(1) + "px");
+      });
+    });
+
+    var stage = document.getElementById("heroStage");
+    if (stage) {
+      stage.addEventListener("pointermove", function (e) {
+        var rect = stage.getBoundingClientRect();
+        var nx = (e.clientX - rect.left) / rect.width - 0.5;
+        var ny = (e.clientY - rect.top) / rect.height - 0.5;
+        var rx = (-ny * 4.2).toFixed(2);
+        var ry = (nx * 4.8).toFixed(2);
+        stage.style.transform = "perspective(1100px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+      });
+      stage.addEventListener("pointerleave", function () {
+        stage.style.transform = "";
+      });
+    }
+  }
+
   bindConfig();
   setupNavigation();
   setupGalleryAndLightbox();
@@ -982,4 +1029,5 @@
   setupScrollProgressAndSpy();
   setupSmoothPageTransitions();
   setupIntroCurtain();
+  setupLuxuryAtmosphere();
 })();
