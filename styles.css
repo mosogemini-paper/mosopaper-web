@@ -3248,6 +3248,14 @@ textarea.form-control {
   margin-bottom: 14px;
 }
 
+.form-result-actions .btn {
+  white-space: normal;
+  text-align: center;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
 .summary-preview {
   margin: 0;
   padding: 14px;
